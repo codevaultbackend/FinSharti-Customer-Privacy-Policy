@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Request deletion of your FinSaarthi customer account and personal data.">
+    <title>Account Deletion | FinSaarthi</title>
+    <style>
+        :root {
+            --primary: #ef6426;
+            --primary-soft: #fff2e9;
+            --text: #263244;
+            --muted: #667085;
+            --border: #e6eaf0;
+            --surface: #fff;
+            --page: #f6f8fb;
+            --link: #c94e19
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 96px
+        }
+
+        body {
+            margin: 0;
+            background: var(--page);
+            color: var(--text);
+            font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            font-size: 15px;
+            line-height: 1.75
+        }
+
+        a {
+            color: var(--link);
+            text-decoration: none
+        }
+
+        a:hover {
+            text-decoration: underline
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: rgba(255, 255, 255, .97);
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(12px)
+        }
+
+        .topbar-inner {
+            max-width: 1120px;
+            margin: auto;
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            gap: 14px
+        }
+
+        .brand-mark {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: linear-gradient(145deg, #f47a36, #df4c19);
+            color: #fff;
+            display: grid;
+            place-items: center;
+            font-size: 25px;
+            font-weight: 800;
+            box-shadow: 0 5px 14px #ef642633
+        }
+
+        .brand-name {
+            margin: 0;
+            color: #172b4d;
+            font-size: 18px;
+            line-height: 1.25;
+            font-weight: 800
+        }
+
+        .brand-name span {
+            color: var(--primary)
+        }
+
+        .brand-sub {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 3px
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #fff1e7 0%, #fff 78%);
+            border-bottom: 1px solid var(--border)
+        }
+
+        .hero-inner {
+            max-width: 1120px;
+            margin: auto;
+            padding: 50px 24px 42px
+        }
+
+        .eyebrow {
+            display: inline-block;
+            padding: 5px 11px;
+            border-radius: 999px;
+            background: #ffe4d3;
+            color: #a93f13;
+            font-size: 12px;
+            font-weight: 750;
+            letter-spacing: .04em;
+            text-transform: uppercase
+        }
+
+        h1 {
+            color: #172b4d;
+            font-size: clamp(30px, 5vw, 42px);
+            line-height: 1.15;
+            margin: 15px 0 10px
+        }
+
+        .hero p {
+            max-width: 760px;
+            color: #526176;
+            margin: 0;
+            font-size: 16px
+        }
+
+        .meta {
+            margin-top: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 24px;
+            color: var(--muted);
+            font-size: 13px
+        }
+
+        .layout {
+            max-width: 1120px;
+            margin: 32px auto 64px;
+            padding: 0 24px;
+            display: grid;
+            grid-template-columns: 250px minmax(0, 1fr);
+            gap: 28px;
+            align-items: start
+        }
+
+        .toc {
+            position: sticky;
+            top: 92px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 18px;
+            box-shadow: 0 3px 14px #10182809
+        }
+
+        .toc h2 {
+            margin: 0 0 10px;
+            font-size: 14px;
+            color: #172b4d
+        }
+
+        .toc a {
+            display: block;
+            padding: 6px 8px;
+            border-radius: 7px;
+            color: #526176;
+            font-size: 12.5px;
+            line-height: 1.4
+        }
+
+        .toc a:hover {
+            background: var(--primary-soft);
+            color: var(--primary);
+            text-decoration: none
+        }
+
+        .content {
+            min-width: 0;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: clamp(22px, 4vw, 42px);
+            box-shadow: 0 3px 14px #10182809
+        }
+
+        section {
+            scroll-margin-top: 100px
+        }
+
+        section+section {
+            border-top: 1px solid var(--border);
+            margin-top: 28px;
+            padding-top: 24px
+        }
+
+        h2.section-title {
+            color: #172b4d;
+            font-size: 20px;
+            line-height: 1.35;
+            margin: 0 0 13px
+        }
+
+        h3 {
+            color: #263b5b;
+            font-size: 16px;
+            margin: 20px 0 7px
+        }
+
+        p {
+            margin: 0 0 12px
+        }
+
+        ul,
+        ol {
+            margin: 8px 0 14px;
+            padding-left: 22px
+        }
+
+        li {
+            margin: 5px 0;
+            padding-left: 2px
+        }
+
+        .contact-card,
+        .notice {
+            background: #fff8f3;
+            border: 1px solid #f6dfd0;
+            border-radius: 12px;
+            padding: 18px;
+            margin-top: 12px
+        }
+
+        .contact-row {
+            margin: 7px 0
+        }
+
+        .contact-row strong {
+            display: inline-block;
+            min-width: 155px;
+            color: #34445c
+        }
+
+        footer {
+            border-top: 1px solid var(--border);
+            background: #fff;
+            text-align: center;
+            padding: 24px;
+            color: var(--muted);
+            font-size: 13px
+        }
+
+        footer strong {
+            color: #34445c
+        }
+
+        @media(max-width:760px) {
+            .topbar-inner {
+                padding: 10px 16px
+            }
+
+            .brand-mark {
+                width: 46px;
+                height: 46px
+            }
+
+            .hero-inner {
+                padding: 36px 18px 30px
+            }
+
+            .layout {
+                display: block;
+                margin: 20px auto 42px;
+                padding: 0 14px
+            }
+
+            .toc {
+                display: none
+            }
+
+            .content {
+                background: transparent;
+                border: 0;
+                box-shadow: none;
+                padding: 0
+            }
+
+            .content section {
+                position: relative;
+                background: #fff;
+                border: 1px solid #e6eaf0;
+                border-radius: 12px;
+                margin: 0 0 10px;
+                padding: 16px 16px 16px 54px;
+                box-shadow: 0 3px 12px #1018280b
+            }
+
+            .content section+section {
+                border-top: 1px solid #e6eaf0;
+                margin-top: 0;
+                padding-top: 16px
+            }
+
+            .content section:before {
+                content: attr(data-section-number);
+                position: absolute;
+                left: 14px;
+                top: 14px;
+                width: 28px;
+                height: 28px;
+                border-radius: 50%;
+                display: grid;
+                place-items: center;
+                background: #fff0e6;
+                color: #c94e19;
+                font-size: 12px;
+                font-weight: 750
+            }
+
+            .content h2.section-title {
+                position: relative;
+                cursor: pointer;
+                user-select: none;
+                margin: 0;
+                padding: 0 27px 0 0;
+                font-size: 15px;
+                line-height: 1.4;
+                color: #172b4d
+            }
+
+            .content h2.section-title:after {
+                content: "+";
+                position: absolute;
+                right: 0;
+                top: -2px;
+                color: #c94e19;
+                font-size: 23px;
+                font-weight: 400;
+                line-height: 1
+            }
+
+            .content section.mobile-open h2.section-title:after {
+                content: "−"
+            }
+
+            .content section.mobile-collapsed>:not(h2) {
+                display: none !important
+            }
+
+            .content section.mobile-open>:not(h2) {
+                display: revert
+            }
+
+            .content section.mobile-open h2.section-title {
+                margin-bottom: 14px
+            }
+
+            .content section h3 {
+                font-size: 13px;
+                margin: 16px 0 6px
+            }
+
+            .content section p,
+            .content section li {
+                font-size: 13px;
+                line-height: 1.65
+            }
+
+            .content section ul {
+                padding-left: 19px
+            }
+
+            .content section .contact-card {
+                margin-top: 12px;
+                padding: 14px
+            }
+
+            .contact-row strong {
+                display: block;
+                min-width: 0
+            }
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            margin: 16px 0
+        }
+
+        .step {
+            background: #fff8f3;
+            border: 1px solid #f6dfd0;
+            border-radius: 12px;
+            padding: 15px
+        }
+
+        .step b {
+            display: block;
+            color: #172b4d;
+            margin-bottom: 5px
+        }
+
+        .button {
+            display: inline-block;
+            background: var(--primary);
+            color: #fff !important;
+            padding: 11px 17px;
+            border-radius: 9px;
+            font-weight: 700;
+            margin-top: 8px
+        }
+
+        .button:hover {
+            text-decoration: none;
+            filter: brightness(.95)
+        }
+
+        @media(max-width:760px) {
+            .steps {
+                grid-template-columns: 1fr
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="brand-mark" aria-hidden="true">F</div>
+            <div>
+                <p class="brand-name">Fin<span>Saarthi</span></p>
+                <div class="brand-sub">A customer financial services app by Athratech Private Limited</div>
+            </div>
+        </div>
+    </header>
+    <div class="hero">
+        <div class="hero-inner"><span class="eyebrow">Account &amp; Data Rights</span>
+            <h1>Account Deletion Request</h1>
+            <p>This page explains how a FinSaarthi customer can request deletion of their account and associated
+                personal information.</p>
+            <div class="meta"><span><strong>Company:</strong> Athratech Private
+                    Limited</span><span><strong>App:</strong> FinSaarthi – Customer</span></div>
+        </div>
+    </div>
+    <main class="layout" style="display:block;max-width:900px">
+        <article class="content">
+            <section>
+                <h2 class="section-title">How to request account deletion</h2>
+                <p>To request deletion of your FinSaarthi account, email our support contact from the email address
+                    registered with your account, where possible. If you do not have access to that email address,
+                    contact us using your registered mobile number and explain the issue.</p>
+                <div class="steps">
+                    <div class="step"><b>1. Send your request</b>Use the email link below and mention that you want to
+                        delete your FinSaarthi customer account.</div>
+                    <div class="step"><b>2. Verify your identity</b>We may ask for limited information to verify that
+                        you own the account. Never send your password, PIN or OTP.</div>
+                    <div class="step"><b>3. Review and processing</b>We will review the request and may contact you if
+                        additional clarification is needed.</div>
+                </div>
+                <div class="notice"><strong>Include in your email:</strong>
+                    <ul>
+                        <li>Subject: FinSaarthi – Account Deletion Request</li>
+                        <li>Your full name</li>
+                        <li>Your registered mobile number</li>
+                        <li>Your registered email address, if available</li>
+                    </ul>
+                    <p><strong>Do not attach Aadhaar/PAN copies or share OTP, PIN or password in the email.</strong></p>
+                </div><a class="button"
+                    href="mailto:office.athratech@gmail.com?subject=FinSaarthi%20%E2%80%93%20Account%20Deletion%20Request">Email
+                    account deletion request</a>
+            </section>
+            <section>
+                <h2 class="section-title">What may be deleted</h2>
+                <p>After identity verification and review, we will delete or de-identify account information that is
+                    eligible for deletion and no longer required. This may include account/profile details and certain
+                    personal information associated with your FinSaarthi app account.</p>
+                <p>Deletion of loan application, KYC, banking, repayment, transaction, fraud-prevention or other records
+                    may be restricted where those records must be retained by Athratech Private Limited or a relevant
+                    bank/NBFC/lending partner under applicable law, regulatory requirements, contractual obligations,
+                    dispute handling or legitimate record-keeping needs.</p>
+                <p>Submitting a request does not mean all information is deleted immediately. We will assess the
+                    request, explain any applicable retention limitation and process deletion where permitted.</p>
+            </section>
+            <section>
+                <h2 class="section-title">Data retention</h2>
+                <p>Information that must be retained for legal, regulatory, accounting, lending, audit, security or
+                    dispute-resolution purposes may be kept for the applicable retention period and protected in
+                    accordance with relevant requirements. When the retention purpose ends, information will be deleted,
+                    anonymized or securely disposed of as appropriate.</p>
+            </section>
+            <section>
+                <h2 class="section-title">Contact</h2>
+                <div class="contact-card">
+                    <p class="contact-row"><strong>Company:</strong> Athratech Private Limited</p>
+                    <p class="contact-row"><strong>Grievance contact:</strong> Ankit Kumar Das, Project Manager</p>
+                    <p class="contact-row"><strong>Email:</strong> <a
+                            href="mailto:office.athratech@gmail.com">office.athratech@gmail.com</a></p>
+                    <p class="contact-row"><strong>Phone:</strong> <a href="tel:+919266688954">+91 92666 88954</a></p>
+                    <p class="contact-row"><strong>Address:</strong> Tower B2, Unit 244A, Spaze I-Tech Park, Sector 49,
+                        Gurugram, Haryana – 122018, India.</p>
+                </div>
+                <p>For details about how information is handled, read the <a href="../privacy-policy/">FinSaarthi
+                        Privacy Policy</a>.</p>
+            </section>
+        </article>
+    </main>
+    <footer><strong>FinSaarthi</strong><br>A customer app by Athratech Private Limited<br>&copy; <span
+            id="year">2026</span> Athratech Private Limited. All rights reserved.</footer>
+    <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+
+</html>
